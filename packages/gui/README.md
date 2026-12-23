@@ -1,11 +1,23 @@
 # Qt 6 OOP GUI Toolkit & Live REPL Guide
 
-LiTorch ships with an object-oriented GUI toolkit backed by **Qt 6** ([src/gui_qt.cpp](../src/gui_qt.cpp) → `build/liblitorch_qt.so`) wrapped in idiomatic Scheme classes ([packages/gui](../packages/gui/init.scm)).
+LiTorch ships with an object-oriented GUI toolkit backed by **Qt 6** ([src/gui_qt.cpp](native/gui_qt.cpp) → `build/liblitorch_qt.so`) wrapped in idiomatic Scheme classes ([packages/gui](init.scm)).
 
 Load it with:
 ```scheme
 (import "gui")
 ```
+
+---
+
+## Installation
+
+```bash
+./lipip install gui --sys-deps
+# Or install the entire litorch-ide bundle:
+./lipip install gh:ylecun/litorch-ide --sys-deps
+```
+
+**System Requirements:** Qt 6 Widgets (`qt6-base-dev` on Debian/Ubuntu; Homebrew `qt` on macOS).
 
 ---
 
@@ -145,7 +157,7 @@ Colors accept CSS hex strings (`"#38e898"`), color names (`"cyan"` / `'cyan`), R
 
 ## 3. Included GUI Examples
 
-1. **Qt 6 Widgets, Timed Drawings & Callbacks Showcase** ([examples/gui-plotting/qt_widgets_demo.scm](../examples/gui-plotting/qt_widgets_demo.scm)):
+1. **Qt 6 Widgets, Timed Drawings & Callbacks Showcase** ([examples/gui-plotting/qt_widgets_demo.scm](../../examples/gui-plotting/qt_widgets_demo.scm)):
    Showcases all standard widgets and layouts (`VBox`, `HBox`, `Grid`, `ComboBox`, `LineEdit`, `Slider`, `SpinBox`, `CheckBox`, `ProgressBar`, `Button`, read-only `TextEdit` event log, modal `message-box`), 30 FPS `Timer`-driven 2D vector drawing on `Canvas` (Harmonic Orbit, Lissajous Curve, Bouncing Particles), live scrolling `PlotCanvas`, and Scheme closure callbacks (`on-click`, `on-change`, `on-return`, `on-toggle`, `on-timeout`, `on-mouse-press`/`move`/`release`, `on-key-press`).
    ```bash
    ./litorch examples/gui-plotting/qt_widgets_demo.scm
@@ -156,13 +168,13 @@ Colors accept CSS hex strings (`"#38e898"`), color names (`"cyan"` / `'cyan`), R
    litorch> (win 'log! "Hello from REPL!")
    ```
 
-2. **PyTorch Live Tensor Wave Visualizer** ([examples/gui-plotting/gui_tensor_demo.scm](../examples/gui-plotting/gui_tensor_demo.scm)):
+2. **PyTorch Live Tensor Wave Visualizer** ([examples/gui-plotting/gui_tensor_demo.scm](../../examples/gui-plotting/gui_tensor_demo.scm)):
    Computes a 2D interference wave field on `libtorch`, renders the RGB `[160, 160, 3]` tensor onto a `Canvas` at 30 FPS, plots a 1D slice on `PlotCanvas`, and exposes live controls.
    ```bash
    ./litorch examples/gui-plotting/gui_tensor_demo.scm
    ```
 
-3. **Lunar Lander Arcade Game** ([examples/simulation-games/lunar_lander.scm](../examples/simulation-games/lunar_lander.scm)):
+3. **Lunar Lander Arcade Game** ([examples/simulation-games/lunar_lander.scm](https://github.com/ylecun/litorch-sim/blob/main/examples/simulation-games/lunar_lander.scm)):
    Complete OOP game (`Particle`, `Terrain`, `Lander`, `LunarLanderGame`) with 60 FPS flight physics, procedural lunar terrain & blinking `LZ-1` pad, exhaust/crash particle system, keyboard controls (`Up`/`W`/`Space`, `Left`/`A`, `Right`/`D`, `R`, `P`, `G`), and an optional PD Autopilot.
    ```bash
    ./litorch examples/simulation-games/lunar_lander.scm --run
@@ -174,7 +186,7 @@ Colors accept CSS hex strings (`"#38e898"`), color names (`"cyan"` / `'cyan`), R
    litorch> (game 'set-autopilot! #t)
    ```
 
-4. **LeNet-5 MNIST Live Trainer & Hyperparameter Dashboard** ([examples/deep-learning/lenet_mnist_gui.scm](../examples/deep-learning/lenet_mnist_gui.scm)):
+4. **LeNet-5 MNIST Live Trainer & Hyperparameter Dashboard** ([examples/deep-learning/lenet_mnist_gui.scm](https://github.com/ylecun/litorch/blob/main/examples/deep-learning/lenet_mnist_gui.scm)):
    Trains a LeNet-5 convolutional neural network on real MNIST (using a `define-native-module` C++17 IDX binary loader and tensor visualization kernels), with dual Train/Test Loss & Accuracy curves, a 10-digit live prediction grid, Conv1 5×5 filter heatmaps, an interactive mouse digit drawing pad with live softmax probabilities, and live hyperparameter controls (Optimizer `Adam`/`AdamW`/`SGD`, Learning Rate, Weight Decay, SGD Momentum, Batch Size, Activation, Pooling, Dropout).
    ```bash
    ./litorch examples/deep-learning/lenet_mnist_gui.scm --run
@@ -187,7 +199,6 @@ Colors accept CSS hex strings (`"#38e898"`), color names (`"cyan"` / `'cyan`), R
    litorch> (dash 'set-optimizer! "SGD")
    ```
 
-<!-- doc-nav -->
 ---
 
-← Previous: [LiTorch IDE](ide.md) · [Documentation Index](README.md) · Next: [3D Graphics (OpenGL 3.3)](gl3d.md) →
+← Back to [litorch-ide README](../../README.md)

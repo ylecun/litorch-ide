@@ -8,8 +8,20 @@
 
 Try the end-to-end interactive demo (remote neural network training + live 2D decision-boundary streaming + live learning-rate slider):
 ```bash
-./litorch examples/system/remote_session_demo.scm
+./litorch examples/remote_session_demo.scm
 ```
+
+---
+
+## Installation
+
+```bash
+./lipip install remote_session
+# Or install the entire litorch-ide bundle:
+./lipip install gh:ylecun/litorch-ide
+```
+
+Install `gui` / `plot` for local Qt 6 live metric & frame dashboards.
 
 ---
 
@@ -121,3 +133,7 @@ Even while a remote job is actively streaming in the background, every local REP
 ```bash
 QT_QPA_PLATFORM=offscreen ./litorch tests/test_remote_session.scm
 ```
+
+---
+
+← Back to [litorch-ide README](../../README.md)

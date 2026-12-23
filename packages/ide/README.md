@@ -15,6 +15,18 @@ It combines:
 
 ---
 
+## Installation
+
+```bash
+./lipip install ide --sys-deps
+# Or install the entire litorch-ide bundle:
+./lipip install gh:ylecun/litorch-ide --sys-deps
+```
+
+**Dependencies:** `gui` (automatically resolved by `lipip`).
+
+---
+
 ## Launching the IDE
 
 ### Standalone (CLI)
@@ -230,7 +242,6 @@ QT_QPA_PLATFORM=offscreen ./litorch tests/test_ide.scm
 QT_QPA_PLATFORM=offscreen ./litorch lib/litorch_ide.scm --smoke-test
 ```
 
-<!-- doc-nav -->
 ---
 
-← Previous: [Meta FAISS](faiss.md) · [Documentation Index](README.md) · Next: [Qt 6 OOP GUI Toolkit](gui.md) →
+← Back to [litorch-ide README](../../README.md)

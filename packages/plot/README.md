@@ -15,6 +15,18 @@ Run the multi-panel Matplotlib-style gallery demo:
 
 ---
 
+## Installation
+
+```bash
+./lipip install plot --sys-deps
+# Or install the entire litorch-ide bundle:
+./lipip install gh:ylecun/litorch-ide --sys-deps
+```
+
+**Dependencies:** `gui` for interactive Qt 6 viewing and PNG/JPG export (pure SVG export works with zero GUI dependency).
+
+---
+
 ## Side-by-Side: Matplotlib (Python) vs. LiTorch (`packages/plot`)
 
 | Python (`import matplotlib.pyplot as plt`) | LiTorch (`(import "plot" as 'plt)`) |
@@ -133,3 +145,7 @@ Run the interactive 2D + 3D studio demo:
 ```bash
 QT_QPA_PLATFORM=offscreen ./litorch tests/test_plot.scm
 ```
+
+---
+
+← Back to [litorch-ide README](../../README.md)
